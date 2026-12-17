@@ -729,6 +729,7 @@ function bandName(b){ return D.bands[b].name; }
 function applyBandArt(){ // 5・6年／3・4年は 入口の 絵も えらんだ せかいに
   var w = getWorld(), pic = w.poses ? 'assets/top.webp' : 'assets/' + w.dir + 'goal.webp';
   document.querySelector('#home .pic').style.backgroundImage = 'url(' + pic + ')';
+  var bi = document.querySelector('#goBg img'); if(bi) bi.src = PREF.band === 'high' ? 'assets/interview_high.webp' : 'assets/interview.webp';
   var im = document.querySelector('#goSg img'); if(im) im.src = w.poses ? 'assets/howto_sugoroku.webp' : 'assets/' + w.dir + 'board.webp';
   var hi = document.querySelector('#sgSetup img.howimg'); if(hi){ hi.src = w.poses ? 'assets/howto_sugoroku.webp' : 'assets/' + w.dir + 'goal.webp'; }
 }
@@ -1261,16 +1262,17 @@ function celebrateLines(fresh, newReach){
     if(cur !== 'bg') return;
     if(all){
       bigpic('complete', 'ぜんぶ うまった！', BG.band === 'low' ? 'たくさんの ともだちと はなせたね' : 'たくさんの友だちと話せたね', '#e3863a', [{t:'カードを みる', fn:function(){}}]);
-      $('bpPic').style.backgroundImage = 'url(assets/complete.webp), url(assets/bingo.webp)';
+      $('bpPic').style.backgroundImage = BG.band === 'high' ? 'url(assets/complete_high.webp), url(assets/bingo_high.webp)' : 'url(assets/complete.webp), url(assets/bingo.webp)';
     } else {
       var l = doneLines().length;
       bigpic('bingo', fresh.length >= 2 ? (fresh.length >= 3 ? 'トリプル ビンゴ！' : 'ダブル ビンゴ！') : 'ビンゴ！', l > 1 ? 'またまた ビンゴ！' : (BG.band === 'low' ? 'つぎの れつも ねらおう' : '次の列もねらおう'), '#c9473a', [{t:'つづける', fn:function(){}}]);
+      if(BG.band === 'high') $('bpPic').style.backgroundImage = 'url(assets/bingo_high.webp), url(assets/bingo.webp)';
     }
   }, 3000);
 }
 function howBingo(){
   var low = BG.band === 'low';
-  dialog('<h2>インタビュービンゴの あそびかた</h2><img src="assets/interview.webp" alt="" style="width:100%;border-radius:14px;margin-bottom:10px">' +
+  dialog('<h2>インタビュービンゴの あそびかた</h2><img src="assets/' + (BG.band === 'high' ? 'interview_high' : 'interview') + '.webp" alt="" style="width:100%;border-radius:14px;margin-bottom:10px">' +
     '<div class="note" style="font-size:.95em">' + (low
       ? '① マスを ひとつ えらぶ<br>② あてはまる ともだちを さがして、はなしを きく<br>③ ともだちに なまえを かいて もらう<br>④ たて・よこ・ななめが そろったら ビンゴ！<br>おなじ ともだちの サインは 1マス だけ。'
       : '① マスを1つえらぶ<br>② あてはまる友だちをさがして、話を聞く<br>③ 友だちに名前を書いてもらう<br>④ たて・よこ・ななめがそろったらビンゴ！<br>同じ友だちのサインは1マスだけ。') + '</div>',

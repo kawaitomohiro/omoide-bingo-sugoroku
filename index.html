@@ -106,8 +106,14 @@ ruby rt{font-size:.5em;font-weight:700;color:var(--ink2)}
 .animal.on .ord{display:flex}
 .nick{width:100%;margin-top:6px;border:2px solid #e3cfa6;border-radius:10px;padding:.3em .4em;font:inherit;font-size:.8em;text-align:center;background:#fffdf7}
 .lenrow{display:flex;gap:10px;flex-wrap:wrap}
+.evrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin:6px 0 4px}
+@media (max-width:640px){.swapbtn{font-size:.88em}.evrow{grid-template-columns:repeat(2,minmax(0,1fr))}.evchip{font-size:.8em!important;padding:.5em .55em!important;border-radius:16px;word-break:keep-all;overflow-wrap:anywhere;min-width:0;gap:.35em}.setupbar .btn{white-space:nowrap}.setupwrap .h1{padding-right:58px}.setupwrap .h1 .btn{white-space:nowrap}}
+.evchip{font-size:1.05em;padding:.55em 1.1em;word-break:keep-all;border-radius:18px;display:inline-flex;align-items:center;gap:.45em;white-space:normal;text-align:left}
+.evchip .ck{width:1.05em;height:1.05em;border-radius:50%;border:3px solid currentColor;flex:none;opacity:.55}
+.evchip.on .ck{opacity:1;background:#fff;box-shadow:inset 0 0 0 3px var(--teal)}
 .lenrow .chip{font-size:1em}
 .setupbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,248,232,.96);box-shadow:0 -4px 14px rgba(74,52,36,.15);display:flex;justify-content:center;gap:12px;align-items:center;z-index:5}
+@media (max-width:640px){.setupbar{padding-right:112px;justify-content:flex-start}.setupbar{flex-wrap:wrap;row-gap:6px}.setupbar .msg{flex:1 1 100%;min-width:0;font-size:.8em}.setupbar .btn{flex:none}.setupwrap .h1{font-size:1.2em}}
 .setupbar .msg{font-weight:700;color:var(--ink2);font-size:.9em}
 
 /* ---------- すごろく 盤 ---------- */
@@ -115,6 +121,7 @@ ruby rt{font-size:.5em;font-weight:700;color:var(--ink2)}
 #stage{position:absolute;left:0;right:0;top:0;bottom:96px;display:flex;align-items:center;justify-content:center}
 #board{position:relative;aspect-ratio:1672/941;width:min(100vw,calc((100vh - 96px) * 1672 / 941));background:url('assets/board.webp') center/100% 100%;box-shadow:0 0 0 4px #6b4a2e,0 10px 40px rgba(0,0,0,.5);border-radius:6px;overflow:hidden}
 .sq{position:absolute;width:4.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--mc);border:.25vw solid #fffaf0;box-shadow:0 .25vw 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:min(1.15vw,2vh);line-height:1;text-align:center}
+.sq.sp.warai{background:radial-gradient(circle at 35% 30%,#ffd1e0,#e5608c 60%,#b8325f);color:#fff}
 .sq.sp{background:radial-gradient(circle at 35% 30%,#ffe9a6,#e8b53c 60%,#c48a1c);color:#6b3d1f}
 .sq.big{width:6.6%;border-radius:999px;aspect-ratio:auto;height:5%;font-size:min(1.4vw,2.4vh);padding:0 .3em;white-space:nowrap}
 .sq.start{background:linear-gradient(#f39a4a,#df7330)}
@@ -182,10 +189,11 @@ ruby rt{font-size:.5em;font-weight:700;color:var(--ink2)}
 .tcard .back,.tcard .front{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .tcard .back{background:#2f5d6b url('assets/card_back.webp') center/cover;border:6px solid #e8c56a}
 .tcard .front{transform:rotateY(180deg);background:#fffaf0 url('assets/paper.webp') center/cover;border:8px solid var(--mc);display:flex;flex-direction:column;align-items:center;padding:4% 6% 5%;text-align:center}
-.tcard .tag{font-weight:900;color:#fff;background:var(--mc);padding:.2em 1em;border-radius:999px;font-size:.9em}
+.tcard .tag{word-break:keep-all;font-weight:900;color:#fff;background:var(--mc);padding:.2em 1em;border-radius:999px;font-size:.9em}
 .tcard .ic{height:36%;margin:3% 0 2%;object-fit:contain;max-width:70%}
 .tcard .q{font-size:1.5em;font-weight:900;line-height:1.5;flex:1;display:flex;align-items:center;justify-content:center}
 .tcard .q.long{font-size:1.25em}
+.tcard .q,.tcard .whom,.btn,.h1 span{word-break:keep-all;overflow-wrap:anywhere}
 .tcard .whom{font-weight:700;color:var(--ink2);font-size:.95em;display:flex;align-items:center;gap:.4em}
 .tcard .whom img{height:2.2em}
 .cardbtns{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -216,6 +224,12 @@ ruby rt{font-size:.5em;font-weight:700;color:var(--ink2)}
 .bgwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:10px 10px 74px;overflow-y:auto}
 .bghead{display:flex;align-items:center;gap:10px;width:min(100%,860px);margin:4px 0 8px;padding-right:62px}
 .bghead .btn{white-space:nowrap;flex:none}
+#bgMix{position:absolute;left:12px;bottom:12px;z-index:6;font-size:1em;padding:.55em 1.1em;border:3px solid #2f6577;color:#2f6577;background:#fff}
+#bgMix .rk,.swapbtn .rk,.qswap .rk{display:inline-block;font-weight:900;font-size:1.3em;line-height:1;vertical-align:-.08em;margin-right:.25em;transform:translateY(-.02em)}
+.swapbtn{white-space:nowrap;background:#fff!important;color:#2f6577!important;border:3px solid #2f6577!important}
+.qswap{display:block;margin:-4px auto 10px;background:#fff;color:#2f6577;border:2.5px solid #2f6577;border-radius:999px;padding:.35em 1em;font:inherit;font-weight:900;font-size:.9em;cursor:pointer}
+.cell.swap,.signq.swap{animation:swapflip .55s ease both}
+@keyframes swapflip{0%{transform:rotateY(0)}45%{transform:rotateY(90deg) scale(.92)}100%{transform:rotateY(0)}}
 .bghead .ttl{flex:1;min-width:0;font-weight:900;font-size:1.2em;line-height:1.2;word-break:keep-all}
 @media (max-width:480px){.bghead .ttl{font-size:1em}}
 .bghead .ttl small{display:block;font-size:.65em;color:var(--ink2);font-weight:700}
@@ -267,7 +281,7 @@ ruby rt{font-size:.5em;font-weight:700;color:var(--ink2)}
 #diceOv.near .dicewrap,#diceOv.near #dice{filter:drop-shadow(0 0 18px #ffd34d)}
 .nearbadge{display:inline-block;margin-left:.4em;background:#c9473a;color:#fff;border-radius:999px;padding:.05em .6em;font-size:.8em;animation:goalnear2 1s infinite}
 @keyframes goalnear2{50%{transform:scale(1.08)}}
-@media (prefers-reduced-motion: reduce){.banner,.banner .big span,.banner .sub,.banner::before,.cell.reach:not(.signed),.cell.deal,.sheet.wave .cell,.linesvg line.fresh{animation:none!important}.linesvg line.fresh{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.banner,.banner .big span,.banner .sub,.banner::before,.cell.reach:not(.signed),.cell.deal,.cell.swap,.signq.swap,.sheet.wave .cell,.linesvg line.fresh{animation:none!important}.linesvg line.fresh{stroke-dashoffset:0}}
 
 /* サインの画面 */
 .signq{display:flex;align-items:center;gap:12px;background:#f7ecd6;border-radius:16px;padding:10px 14px;margin-bottom:12px}
@@ -354,17 +368,21 @@ textarea.topics{width:100%;min-height:12em;font:inherit;font-size:.9em;line-heig
 <div id="sgSetup" class="screen scroll">
   <div class="setupwrap">
     <div class="h1"><button class="btn sub small" data-back="home">もどる</button><span>すごろくの じゅんび</span></div>
+    <div class="card" id="evCard">
+      <div class="step">1. 2がっきに あった ぎょうじを えらぼう</div>
+      <div class="evrow" id="evSg"></div>
+    </div>
     <div class="card">
-      <div class="step">1. せかいを えらぼう</div>
+      <div class="step">2. せかいを えらぼう</div>
       <div class="worlds" id="worlds"></div>
     </div>
     <div class="card">
-      <div class="step">2. あそぶ 人の コマを えらぼう（2〜6人）</div>
+      <div class="step">3. あそぶ 人の コマを えらぼう（2〜6人）</div>
       <div class="note" style="margin-bottom:.6em">おした じゅんばんで サイコロを ふります。ニックネームは かかなくても だいじょうぶ。</div>
       <div class="animals" id="animals"></div>
     </div>
     <div class="card">
-      <div class="step">3. みちの ながさ</div>
+      <div class="step">4. みちの ながさ</div>
       <div class="lenrow" id="lenrow">
         <button class="chip" data-len="24">みじかめ（24マス・20ぷん くらい）</button>
         <button class="chip" data-len="36">ふつう（36マス・35ふん くらい）</button>
@@ -408,6 +426,7 @@ textarea.topics{width:100%;min-height:12em;font:inherit;font-size:.9em;line-heig
     <div class="bgnow" id="bgNow"></div>
     <div class="sheet"><div class="grid" id="grid"></div></div>
   </div>
+  <button class="btn" id="bgMix"><span class="rk">↻</span>カードを まぜる</button>
 </div>
 
 <!-- 先生の画面 -->
@@ -419,6 +438,10 @@ textarea.topics{width:100%;min-height:12em;font:inherit;font-size:.9em;line-heig
       <div class="step">学年を えらぶ</div>
       <div class="tabs" id="tBand"></div>
       <div class="note">えらんだ学年の お題が、すごろく と ビンゴ の両方に使われます。</div>
+    </div>
+    <div class="card">
+      <div class="step">2学期に あった 行事を えらぶ</div>
+      <div class="evrow" id="tEv"></div>
     </div>
     <div class="card">
       <div class="step">インタビュービンゴ を くばる</div>
@@ -546,6 +569,56 @@ function bingoTopics(band){
   var c = CUSTOM[band] && CUSTOM[band].bingo;
   if(c && c.length) return c.map(function(t){ return [t, guessIcon(t)]; });
   return D.bingo[band];
+}
+/* 2学期に あった 行事を えらぶ。えらばなかった 行事の お題は 出さない（どの学校にも ある お題は いつも 出る） */
+var EVENTS = [
+  {k:'undokai', l:'うんどうかい', h:'運動会', re:/運動会|うんどうかい|リレー|かけっこ|つなひき|つな引き|組体操|応援団|おうえんだん|徒競走|玉入れ|たまいれ|きょうぎ|競技|ピストル|よーい|ようい どん|おうえんで|ダンスや\[表現|ダンスや表現/},
+  {k:'ensoku', l:'えんそく', h:'遠足・校外学習', re:/遠足|えんそく|校外学習|こうがいがくしゅう|しおり/},
+  {k:'shuku', l:'おとまりの ぎょうじ', h:'宿泊行事', re:/宿泊|しゅくはく|林間|修学旅行|移動教室|キャンプファイヤー|しおり/},
+  {k:'ongaku', l:'おんがくかい', h:'音楽会', re:/音楽会|おんがくかい|合唱|がっしょう|合奏|がっそう|指揮|しきしゃ|ほかの クラスの うた/, w:/本番|舞台|ぶたい/},
+  {k:'happyo', l:'はっぴょうかい', h:'学習発表会', re:/発表会|はっぴょうかい|学芸会|がくげいかい|劇|セリフ|せりふを いった|ほかの学年の発表/, w:/本番|舞台|ぶたい/},
+  {k:'tenran', l:'てんらんかい', h:'展覧会・作品展', re:/展覧会|てんらんかい|作品展/},
+  {k:'kengaku', l:'けんがく・まちたんけん', h:'見学・社会科見学', re:/見学|けんがく|まちたんけん|町たんけん|校外学習/},
+  {k:'nawa', l:'なわとび', h:'なわとび', re:/なわとび|二重とび|にじゅうとび|なわ|とびかた|とび方/},
+  {k:'otano', l:'おたのしみかい', h:'お楽しみ会', re:/お楽しみ会|おたのしみかい|出し物|だしもの/},
+  {k:'jikyu', l:'じきゅうそう', h:'持久走・マラソン', re:/持久走|じきゅうそう|マラソン/}
+];
+var URL_EV = (function(u){ return u.has('e') ? u.get('e') : null; })(new URLSearchParams(location.search)); URL_EV = URL_EV !== null ? URL_EV.split('.').filter(function(k){ return EVENTS.some(function(e){ return e.k === k; }); }) : null; // 先生が くばった URL の 行事
+function evTags(t){ t = String(t).replace(/なわとびや体育|なわとびや たいいく/g, '体育'); var st = EVENTS.filter(function(e){ return e.re.test(t); }); return st.length ? st : EVENTS.filter(function(e){ return e.w && e.w.test(t); }); } // 行事の名前が あれば それだけ。「本番」などは 名前が ない ときだけ 音楽会・発表会として あつかう。 「なわとびや体育」は 体育として いつも 出す
+function evList(band){ // その学年の お題に 出てくる 行事だけ ならべる
+  var all = D.bingo[band].map(function(x){ return x[0]; }); MONTHS.forEach(function(m){ D.sugoroku[band][m].forEach(function(x){ all.push(x[0]); }); });
+  return EVENTS.filter(function(e){ return all.some(function(t){ return e.re.test(t); }); });
+}
+function evSel(band){ if(URL_EV && !$('teacher').classList.contains('on')) return URL_EV; return (PREF.ev && PREF.ev[band]) || []; }
+var EV_IC = {a0:'undokai', a1:'ensoku', a2:'ongaku', a3:'happyo', a7:'kengaku', b4:'nawa'}; // 言葉に 行事名が ない ときは 絵で きめる
+function evOk(t, band, ic){ var tg = evTags(t); if(!tg.length && ic && EV_IC[ic]) tg = EVENTS.filter(function(e){ return e.k === EV_IC[ic] || (ic === 'a1' && e.k === 'shuku') || (ic === 'a7' && e.k === 'ensoku'); }); if(!tg.length) return true; var sel = evSel(band); return tg.some(function(e){ return sel.indexOf(e.k) >= 0; }); }
+function evName(e, band){ return band === 'low' ? e.l : e.h; }
+function evChips(box, band, onchange){ // ポンポン おして えらぶ
+  box.innerHTML = ''; var sel = evSel(band).slice();
+  evList(band).forEach(function(e){
+    var c = document.createElement('button'); c.className = 'chip evchip' + (sel.indexOf(e.k) >= 0 ? ' on' : ''); c.innerHTML = '<span class="ck"></span>' + esc(evName(e, band));
+    c.onclick = function(){ var i = sel.indexOf(e.k); if(i >= 0) sel.splice(i, 1); else sel.push(e.k); c.classList.toggle('on', i < 0); play('pop');
+      PREF.ev = PREF.ev || {}; PREF.ev[band] = sel.slice(); savePref(); if(onchange) onchange(); };
+    box.appendChild(c);
+  });
+}
+function gameSg(band, m){ // あそぶ ときの お題（はじめの お題なら 行事で しぼる）
+  var l = sgTopics(band, m); if(l !== D.sugoroku[band][m]) return l;
+  var f = l.filter(function(x){ return evOk(x[0], band, x[1]); });
+  return f.length ? f : l;
+}
+function gameBingo(band){
+  var l = bingoTopics(band); if(l !== D.bingo[band]) return l;
+  var f = l.filter(function(x){ return evOk(x[0], band, x[1]); });
+  return f.length >= D.bands[band].grid * D.bands[band].grid ? f : l;
+}
+function gameWarai(band){ var l = D.special.warai[band], f = l.filter(function(x){ return evOk(x[1], band); }); return f.length ? f : l; }
+function askEvents(band, next){ // ビンゴの まえに えらぶ
+  if(URL_EV){ next(); return; } // 先生の URL で 行事が きまっている
+  var low = band === 'low';
+  dialog('<h2>' + (low ? '2がっきに あった ぎょうじを えらぼう' : '2学期にあった行事を えらぼう') + '</h2><div class="evrow" id="evDlg"></div>',
+    [{t:low ? 'これで はじめる' : 'これで はじめる', cls:'main', fn:next}, {t:'もどる', cls:'sub'}]);
+  evChips($('evDlg'), band);
 }
 function bingoTexts(band){ return bingoTopics(band).map(function(x){ return x[0]; }); }
 
@@ -747,7 +820,7 @@ function needBand(next){
   dialog(h, Object.keys(D.bands).map(function(b){ return {t:bandName(b), cls:'teal', fn:function(){ PREF.band = b; savePref(); drawBandRow(); next(); }}; }).concat([{t:'やめる'}]));
 }
 $('goSg').onclick = function(){ needBand(openSgSetup); };
-$('goBg').onclick = function(){ needBand(function(){ openBingo(PREF.band, null); }); };
+$('goBg').onclick = function(){ needBand(function(){ askEvents(PREF.band, function(){ openBingo(PREF.band, null); }); }); };
 (function(){ var b = $('goTeacher'), tm = 0, opened = false;
   function start(e){ opened = false; clearTimeout(tm); tm = setTimeout(function(){ opened = true; play('step'); openTeacher(); }, 700); }
   function stop(){ clearTimeout(tm); }
@@ -762,12 +835,13 @@ $('goBg').onclick = function(){ needBand(function(){ openBingo(PREF.band, null);
 var SG = {players:[], turn:0, len:24, cards:{}, used:{}, seen:{}, busy:false, month:9, done:0};
 var SQS = {24: SQ(24), 36: SQ(36)};
 function SQ(n){ var w = SG.world, k = n === 36 ? 'SQ36' : 'SQ24'; return (w && window[k + '_' + w.id]) || window[k]; }
-function specials(n){ return n === 36 ? {5:'minna',9:'kaze',14:'arigato',19:'minna',23:'kaze',28:'arigato',32:'minna'} : {4:'minna',8:'kaze',12:'arigato',16:'minna',20:'arigato'}; }
+function specials(n){ return n === 36 ? {3:'warai',5:'minna',9:'kaze',12:'warai',14:'arigato',17:'warai',19:'minna',23:'kaze',26:'warai',28:'arigato',30:'warai',32:'minna'} : {2:'warai',4:'minna',8:'kaze',10:'warai',12:'arigato',16:'minna',18:'warai',20:'arigato'}; }
 function monthOf(i, n){ if(i <= 0) return 9; return MONTHS[Math.min(3, Math.floor((i) / ((n-1)/4)))]; }
 
 var pickOrder = [];
 function openSgSetup(){
   pickOrder = [];
+  $('evCard').classList.toggle('hide', !!URL_EV || (SGU && SGU.band === PREF.band)); evChips($('evSg'), PREF.band);
   SG.world = null;
   var ww = $('worlds'); ww.innerHTML = '';
   WORLDS.forEach(function(w){
@@ -788,7 +862,7 @@ function openSgSetup(){
     wrap.appendChild(d);
   });
   document.querySelectorAll('#lenrow .chip').forEach(function(c){
-    c.classList.toggle('on', +c.getAttribute('data-len') === PREF.len);
+    c.classList.toggle('on', +c.getAttribute('data-len') === (PREF.len === 36 ? 36 : 24));
     c.onclick = function(){ PREF.len = +c.getAttribute('data-len'); savePref(); document.querySelectorAll('#lenrow .chip').forEach(function(x){ x.classList.toggle('on', x === c); }); };
   });
   drawWorlds(); applyBandArt(); refreshSetup(); show('sgSetup');
@@ -810,7 +884,7 @@ $('sgStart').onclick = function(){
   SG.world = getWorld();
   var cards = $('animals').children;
   SG.players = pickOrder.map(function(i){ var nk = cards[i].querySelector('.nick').value.trim().slice(0,8); return {a:i, name: nk || SG.world.pc[i], pos:0, done:false}; });
-  SG.len = PREF.len; SG.turn = 0; SG.used = {}; SG.seen = {9:true}; SG.busy = false; SG.month = 9; SG.done = 0; SG.askedLast = false; $('sgquit').disabled = false;
+  SG.len = PREF.len === 36 ? 36 : 24; SG.turn = 0; SG.used = {}; SG.seen = {9:true}; SG.busy = false; SG.month = 9; SG.done = 0; SG.askedLast = false; $('sgquit').disabled = false;
   buildBoard(); show('sg'); updateBar(); ac();
   setTimeout(function(){ door(9); }, 250);
 };
@@ -823,7 +897,7 @@ function buildBoard(){
     s.style.left = p[0] + '%'; s.style.top = p[1] + '%'; s.style.setProperty('--mc', D.months[monthOf(i, SG.len)].color);
     if(i === 0){ s.classList.add('big','start'); s.textContent = 'スタート'; }
     else if(i === pts.length - 1){ s.classList.add('big','goal'); s.textContent = 'ゴール'; }
-    else if(sp[i]){ s.classList.add('sp'); s.textContent = {minna:'みんな', kaze:'かぜ', arigato:'ありがと'}[sp[i]]; s.style.fontSize = 'min(.9vw,1.6vh)'; }
+    else if(sp[i]){ s.classList.add('sp'); s.textContent = {minna:'みんな', kaze:'かぜ', arigato:'ありがと', warai:'わらい'}[sp[i]]; if(sp[i] === 'warai') s.classList.add('warai'); s.style.fontSize = 'min(.9vw,1.6vh)'; }
     b.appendChild(s);
   });
   SG.players.forEach(function(pl, k){
@@ -941,6 +1015,14 @@ function land(){
       return topicCard();
     });
   }
+  if(sp === 'warai'){ // くじで 1つ。同じのが 続かないように
+    var WL = gameWarai(band); SG.used.w = SG.used.w || [];
+    if(SG.used.w.length >= WL.length) SG.used.w = [];
+    var fr = []; for(var wi=0; wi<WL.length; wi++) if(SG.used.w.indexOf(wi) < 0) fr.push(wi);
+    var wk = fr[Math.floor(Math.random()*fr.length)]; SG.used.w.push(wk);
+    play('boing');
+    return showCard({tag:'わらいの マス！ ' + WL[wk][0], text:WL[wk][1], icon:'b5', m:monthOf(pl.pos, SG.len), kind:'warai'});
+  }
   if(sp === 'minna' || sp === 'arigato'){
     var S = D.special[sp][band];
     return showCard({tag:S[0], text:S[1], icon: sp === 'minna' ? 'b5' : 'b7', m:monthOf(pl.pos, SG.len), kind:sp});
@@ -948,7 +1030,7 @@ function land(){
   return topicCard();
 }
 function drawTopic(m){
-  var list = sgTopics(PREF.band, m), key = m;
+  var list = gameSg(PREF.band, m), key = m;
   SG.used[key] = SG.used[key] || [];
   if(SG.used[key].length >= list.length) SG.used[key] = [];
   var free = []; for(var i=0;i<list.length;i++) if(SG.used[key].indexOf(i) < 0) free.push(i);
@@ -962,21 +1044,25 @@ function topicCard(){
 function showCard(c){
   return new Promise(function(res){
     var pl = curP(), M = D.months[c.m], ov = $('cardOv'), tc = $('tcard'), fr = $('tfront'); fr.classList.toggle('wk', PREF.band === 'low');
-    ov.style.setProperty('--mc', c.kind === 'topic' ? M.color : '#d39a24');
+    ov.style.setProperty('--mc', c.kind === 'topic' ? M.color : c.kind === 'warai' ? '#e5608c' : '#d39a24');
     tc.classList.remove('flip');
     var who = c.kind === 'minna' ? 'みんなで こたえよう' : c.kind === 'kaze' ? '' : esc(pl.name) + ' が はなそう';
-    fr.innerHTML = '<div class="tag">' + esc(c.tag) + '</div><img class="ic" src="' + icUrl(c.icon) + '" alt="">' +
+    fr.innerHTML = '<div class="tag">' + R(c.tag) + '</div><img class="ic" src="' + icUrl(c.icon) + '" alt="">' +
       '<div class="q' + (plain(c.text).length > 26 ? ' long' : '') + '"><span>' + R(c.text) + '</span></div>' +
       (who ? '<div class="whom"><img src="' + pieceSrc(pl.a) + '" alt="">' + who + '</div>' : '');
+    function fitQ(){ var q = fr.querySelector('.q'); if(!q) return; // 文字「大」でも カードから はみださない（見えてから はかる）
+      var f = parseFloat(getComputedStyle(q).fontSize), k = 0; while(fr.scrollHeight > fr.clientHeight + 1 && f > 13 && k++ < 40){ f -= 1; q.style.fontSize = f + 'px'; } }
     var btns = $('cardBtns'); btns.classList.remove('on'); btns.innerHTML = '';
     function add(t, cls, fn){ var b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = t; b.onclick = function(){ if(b.disabled) return; btns.querySelectorAll('button').forEach(function(x){ x.disabled = true; }); fn(); }; btns.appendChild(b); }
     if(c.kind === 'kaze'){ add('すすむ', 'main', function(){ ov.classList.remove('on'); res(); }); }
     else {
-      add(c.kind === 'topic' ? 'はなせた！' : 'できた！', 'main', function(){ ov.classList.remove('on'); cheer(c.kind === 'arigato' ? 'ありがとう！' : 'すてき！').then(res); });
-      if(c.kind === 'topic') add('べつの おだいに する', 'sub', function(){ ov.classList.remove('on'); setTimeout(function(){ var t = drawTopic(c.m); c.text = t[0]; c.icon = t[1]; showCard(c).then(res); }, 120); });
+      add(c.kind === 'topic' ? 'はなせた！' : 'できた！', 'main', function(){ ov.classList.remove('on'); cheer(c.kind === 'arigato' ? 'ありがとう！' : c.kind === 'warai' ? 'ナイス！' : 'すてき！').then(res); });
+      function turn(fn){ btns.classList.remove('on'); tc.classList.remove('flip'); play('flip'); setTimeout(function(){ fn(); showCard(c).then(res); }, 460); } // カードを うらがえして、べつの おもてに する
+      if(c.kind === 'warai') add('↻ べつの チャレンジに かえる', 'swapbtn', function(){ turn(function(){ var WL = gameWarai(PREF.band), k = Math.floor(Math.random()*WL.length); if(WL.length > 1) while(('わらいの マス！ ' + WL[k][0]) === c.tag) k = Math.floor(Math.random()*WL.length); c.tag = 'わらいの マス！ ' + WL[k][0]; c.text = WL[k][1]; }); });
+      if(c.kind === 'topic') add('↻ べつの おだいに かえる', 'swapbtn', function(){ turn(function(){ var t = drawTopic(c.m); c.text = t[0]; c.icon = t[1]; }); });
     }
-    ov.classList.add('on');
-    setTimeout(function(){ tc.classList.add('flip'); play('flip'); }, 380);
+    ov.classList.add('on'); fitQ();
+    setTimeout(function(){ fitQ(); tc.classList.add('flip'); play('flip'); }, 380);
     setTimeout(function(){ btns.classList.add('on'); }, 1150);
   });
 }
@@ -1031,12 +1117,16 @@ function openBingo(band, customTexts){
   BG.band = band; BG.size = D.bands[band].grid; BG.fxBusy = false;
   var texts = customTexts && customTexts.length ? customTexts : bingoTexts(band);
   BG.topics = texts.map(function(t){ return [t, guessIcon(t)]; });
-  if(!customTexts){ BG.topics = bingoTopics(band); }
+  if(!customTexts){ BG.topics = gameBingo(band); }
   var need = BG.size * BG.size;
   while(BG.topics.length < need) BG.topics = BG.topics.concat(BG.topics); // 足りないときは くり返す
   BG.key = 'omoide_bingo_v1_' + band + '_' + hash(BG.topics.map(function(x){ return x[0]; }).join('\n'));
   BG.nostore = !canStore(); pruneCards();
   BG.st = lsGet(BG.key, null);
+  if(!BG.st && BG.topics.some(function(x){ return x[2]; })){ // 12-18 に わらえる お題を 足す前の カードを ひきつぐ（足したお題は うしろに ついたので 番号は 同じ）
+    var lk = 'omoide_bingo_v1_' + band + '_' + hash(BG.topics.filter(function(x){ return !x[2]; }).map(function(x){ return x[0]; }).join('\n'));
+    var ls = lsGet(lk, null); if(ls && ls.order){ BG.st = ls; lsSet(BG.key, ls); }
+  }
   var old = BG.st && BG.st.order && BG.st.order.length === need && Object.keys(BG.st.signs || {}).length && (BG.st.day !== today() || Date.now() - (BG.st.at || 0) > 40 * 60000);
   if(!BG.st || !BG.st.order || BG.st.order.length !== need) newCard();
   $('grid').classList.toggle('veil', !!old);
@@ -1060,8 +1150,12 @@ function today(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth
 function canStore(){ try{ localStorage.setItem('omoide_t', '1'); localStorage.removeItem('omoide_t'); return true; }catch(e){ return false; } }
 function newCard(){
   var need = BG.size * BG.size, idx = BG.topics.map(function(_, i){ return i; });
-  for(var i=idx.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
-  BG.st = {order: idx.slice(0, need), signs:{}, lines:[], stamps:{}, day: today()};
+  function mix(a){ for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  mix(idx);
+  var fun = idx.filter(function(i){ return BG.topics[i][2] === 'f'; }), want = Math.min(fun.length, BG.size === 3 ? 3 : 5); // わらえる お題を 3〜5こ
+  var pick = fun.slice(0, want).concat(idx.filter(function(i){ return fun.slice(0, want).indexOf(i) < 0 && BG.topics[i][2] !== 'f'; })).slice(0, need);
+  if(pick.length < need) pick = pick.concat(idx.filter(function(i){ return pick.indexOf(i) < 0; })).slice(0, need);
+  BG.st = {order: mix(pick), signs:{}, lines:[], stamps:{}, day: today()};
   lsSet(BG.key, BG.st);
 }
 function fitSheet(){
@@ -1157,6 +1251,47 @@ function updateNow(){
   if(BG.nostore) msg += '（この タブレットでは、とじると サインが きえます）';
   $('bgNow').innerHTML = '<span>' + esc(msg) + '</span>';
 }
+/* マスの お題を 1つ かえる・カードを まぜる */
+function unusedTopics(){ var on = {}; BG.st.order.forEach(function(i){ on[i] = 1; }); var a = []; BG.topics.forEach(function(_, i){ if(!on[i]) a.push(i); }); return a; }
+function swapCell(ci){
+  var fr = unusedTopics(), now = BG.st.order[ci];
+  if(!fr.length) fr = BG.topics.map(function(_, i){ return i; }).filter(function(i){ return i !== now; });
+  if(!fr.length) return;
+  BG.st.order[ci] = fr[Math.floor(Math.random()*fr.length)]; lsSet(BG.key, BG.st);
+  var c = $('cell' + ci); drawCell(ci, false); c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap');
+  setTimeout(function(){ c.classList.remove('swap'); fitCells(); }, 600);
+}
+function mixCard(){
+  if($('dlg').classList.contains('on') || BG.fxBusy) return;
+  var low = BG.band === 'low', signed = Object.keys(BG.st.signs).length;
+  if(!signed){ doMix(); return; }
+  dialog('<h2>' + (low ? 'サインの ない マスだけ まぜますか？' : 'サインのないマスだけ まぜますか？') + '</h2><div class="note">' + (low ? 'もらった サインは そのまま のこります。' : 'もらったサインは、そのまま残ります。') + '</div>', [
+    {t:low ? 'まぜる' : 'まぜる', cls:'main', fn:doMix},
+    {t:low ? 'サインも けして ぜんぶ あたらしく' : 'サインも消して ぜんぶ新しく', cls:'sub', fn:askNewCard},
+    {t:'やめる', cls:'sub'}
+  ]);
+}
+function doMix(){
+  var n = BG.size * BG.size, free = [], keep = {};
+  for(var ci=0; ci<n; ci++){ if(BG.st.signs[ci]) keep[BG.st.order[ci]] = 1; else free.push(ci); }
+  if(!free.length) return;
+  function mix(a){ for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var shown = {}; free.forEach(function(ci){ shown[BG.st.order[ci]] = 1; });
+  var pool = mix(BG.topics.map(function(_, i){ return i; }).filter(function(i){ return !keep[i]; }));
+  pool.sort(function(a, b){ return (shown[a] ? 1 : 0) - (shown[b] ? 1 : 0); }); // いま 出ていない お題を 先に
+  var keepFun = 0; for(var kc=0; kc<n; kc++) if(BG.st.signs[kc] && BG.topics[BG.st.order[kc]][2] === 'f') keepFun++;
+  var wantFun = Math.min(free.length, Math.max(0, (BG.size === 3 ? 3 : 5) - keepFun)); // カード ぜんたいで 5こ（3×3は 3こ）
+  var fun = pool.filter(function(i){ return BG.topics[i][2] === 'f'; }).slice(0, wantFun);
+  var pick = fun.concat(pool.filter(function(i){ return BG.topics[i][2] !== 'f'; })).slice(0, free.length);
+  if(pick.length < free.length) pick = pick.concat(pool.filter(function(i){ return pick.indexOf(i) < 0; })).slice(0, free.length);
+  while(pick.length < free.length) pick.push(pool[pick.length % pool.length]);
+  mix(pick);
+  free.forEach(function(ci, k){ BG.st.order[ci] = pick[k]; });
+  lsSet(BG.key, BG.st); play('flip');
+  free.forEach(function(ci, k){ var c = $('cell' + ci); drawCell(ci, false); c.classList.remove('swap'); void c.offsetWidth; c.style.animationDelay = (k * .035) + 's'; c.classList.add('swap'); });
+  setTimeout(function(){ free.forEach(function(ci){ var c = $('cell' + ci); c.classList.remove('swap'); c.style.animationDelay = ''; }); fitCells(); updateNow(); }, 600 + free.length * 35);
+}
+$('bgMix').onclick = mixCard;
 function cellTap(ci){
   if($('dlg').classList.contains('on') || BG.fxBusy) return; // おいわいの とちゅうは まつ
   var t = BG.topics[BG.st.order[ci]], sg = BG.st.signs[ci];
@@ -1181,6 +1316,7 @@ function openSign(ci){
   var low = BG.band === 'low';
   var ths = Object.keys(BG.st.signs).map(function(k){ return '<img src="' + BG.st.signs[k] + '" alt="">'; }).join('');
   var h = '<div class="signq"><img src="' + icUrl(t[1]) + '" alt=""><div class="q">' + R(t[0]) + '</div></div>' +
+    '<button class="qswap" id="qswap"><span class="rk">↻</span>' + (low ? 'この マスの おだいを かえる' : 'このマスのお題を かえる') + '</button>' +
     '<div class="howask">' + (low ? 'あてはまる ともだちを さがして、「どんな こと だった？」と きいてみよう。きけたら、ともだちに なまえを かいて もらおう。'
       : 'あてはまる友だちをさがして、「どんなことだった？」とくわしく聞こう。聞けたら、友だちに名前を書いてもらおう。') + '</div>' +
     '<div class="padwrap"><canvas id="signpad" width="1200" height="480"></canvas><div class="padhint" id="padhint">' + (low ? 'ここに なまえを ゆびで かいてね' : 'ここに名前を指で書いてね') + '</div></div>' +
@@ -1189,6 +1325,7 @@ function openSign(ci){
   $('dlg').classList.add('on'); $('dlg').onclick = null; $('dlg').dataset.m = '1'; // そとを おしても とじない（書きかけを守る）
   setupPad();
   $('padClear').onclick = function(){ clearPad(); };
+  $('qswap').onclick = function(){ clearPad(); swapCell(ci); var nt = BG.topics[BG.st.order[ci]]; var sq = document.querySelector('#dlgBox .signq'); sq.querySelector('img').src = icUrl(nt[1]); sq.querySelector('.q').innerHTML = R(nt[0]); sq.classList.remove('swap'); void sq.offsetWidth; sq.classList.add('swap'); play('flip'); };
   $('padCancel').onclick = function(){ if(pad.ink > 0){ dialog('<h2>かいた サインを すてますか？</h2>', [{t:'すてる', cls:'main'}, {t:'もどる', cls:'sub', fn:function(){ openSign(ci); }}], {modal:true}); } else closeDlg(); };
   $('padOk').onclick = function(){
     if(pad.ink < 40) return;
@@ -1274,9 +1411,9 @@ function howBingo(){
   var low = BG.band === 'low';
   dialog('<h2>インタビュービンゴの あそびかた</h2><img src="assets/' + (BG.band === 'high' ? 'interview_high' : 'interview') + '.webp" alt="" style="width:100%;border-radius:14px;margin-bottom:10px">' +
     '<div class="note" style="font-size:.95em">' + (low
-      ? '① マスを ひとつ えらぶ<br>② あてはまる ともだちを さがして、はなしを きく<br>③ ともだちに なまえを かいて もらう<br>④ たて・よこ・ななめが そろったら ビンゴ！<br>おなじ ともだちの サインは 1マス だけ。'
-      : '① マスを1つえらぶ<br>② あてはまる友だちをさがして、話を聞く<br>③ 友だちに名前を書いてもらう<br>④ たて・よこ・ななめがそろったらビンゴ！<br>同じ友だちのサインは1マスだけ。') + '</div>',
-    [{t:'はじめる', cls:'main'}, {t:T('あたらしい カードに する', '新しいカードにする', BG.band), cls:'sub', fn:askNewCard}]);
+      ? '① マスを ひとつ えらぶ<br>② あてはまる ともだちを さがして、はなしを きく<br>③ ともだちに なまえを かいて もらう<br>④ たて・よこ・ななめが そろったら ビンゴ！<br>おなじ ともだちの サインは 1マス だけ。<br>あてはまる ともだちが いない マスは、マスを おして「おだいを かえる」。カードを まるごと かえたい ときは ひだりしたの「カードを まぜる」。'
+      : '① マスを1つえらぶ<br>② あてはまる友だちをさがして、話を聞く<br>③ 友だちに名前を書いてもらう<br>④ たて・よこ・ななめがそろったらビンゴ！<br>同じ友だちのサインは1マスだけ。<br>あてはまる友だちがいないマスは、マスをおして「お題を かえる」。カードをまるごと かえたいときは 左下の「カードを まぜる」。') + '</div>',
+    [{t:'はじめる', cls:'main'}].concat(URL_EV || bingoTopics(BG.band) !== D.bingo[BG.band] ? [] : [{t:T('ぎょうじを えらびなおす', '行事を えらびなおす', BG.band), cls:'sub', fn:function(){ var b = BG.band; askEvents(b, function(){ openBingo(b, null); }); }}]).concat([{t:T('あたらしい カードに する', '新しいカードにする', BG.band), cls:'sub', fn:askNewCard}]));
   BG.st.seenHow = true; lsSet(BG.key, BG.st);
 }
 function askNewCard(){
@@ -1311,11 +1448,12 @@ function unpackTopics(s){
   }catch(e){}
   return Promise.reject(new Error('read'));
 }
+function evQ(band){ return PREF.ev && PREF.ev[band] ? '&e=' + (PREF.ev[band].join('.') || '-') : ''; } // 行事（えらんで いなければ つけない）
 function baseUrl(){ return location.origin + location.pathname.replace(/index\.html$/, ''); }
 function bingoUrl(band){
   var c = CUSTOM[band] && CUSTOM[band].bingo;
-  if(!(c && c.length)) return Promise.resolve(baseUrl() + '?b=' + band);
-  return packTopics(c).then(function(p){ return baseUrl() + '?b=' + band + '&t=' + p; });
+  if(!(c && c.length)) return Promise.resolve(baseUrl() + '?b=' + band + evQ(band));
+  return packTopics(c).then(function(p){ return baseUrl() + '?b=' + band + evQ(band) + '&t=' + p; });
 }
 
 /* =====================================================
@@ -1332,6 +1470,7 @@ function openTeacher(){
 function fillTeacher(){
   var need = D.bands[tBand].grid * D.bands[tBand].grid;
   $('tBingo').value = bingoTexts(tBand).join('\n'); updateNeed();
+  evChips($('tEv'), tBand, function(){ drawQr(); });
   var w = $('tSg'); w.innerHTML = '';
   MONTHS.forEach(function(m){
     var d = document.createElement('div');
@@ -1343,7 +1482,7 @@ function fillTeacher(){
   drawQr();
 }
 function isCustom(b){ return !!(CUSTOM[b] && ((CUSTOM[b].bingo && CUSTOM[b].bingo.length) || CUSTOM[b].sg)); }
-function lines2arr(v){ return v.split('\n').map(function(s){ return s.trim(); }).filter(function(s){ return s; }).map(function(s){ return s.slice(0, 60); }).slice(0, 40); }
+function lines2arr(v){ return v.split('\n').map(function(s){ return s.trim(); }).filter(function(s){ return s; }).map(function(s){ return s.slice(0, 60); }).slice(0, 200); }
 var saveTimer = 0, saveBand = '';
 function saveTeacher(){
   clearTimeout(saveTimer); saveBand = tBand; updateNeed();
@@ -1396,9 +1535,9 @@ function drawQr(){
 }
 function sgUrl(band){
   var c = CUSTOM[band] && CUSTOM[band].sg;
-  if(!c) return Promise.resolve(baseUrl() + '?s=' + band);
+  if(!c) return Promise.resolve(baseUrl() + '?s=' + band + evQ(band));
   var arr = []; MONTHS.forEach(function(m){ arr.push('#' + m); (c[m] || []).forEach(function(t){ arr.push(t); }); });
-  return packTopics(arr).then(function(p){ return baseUrl() + '?s=' + band + '&t=' + p; });
+  return packTopics(arr).then(function(p){ return baseUrl() + '?s=' + band + evQ(band) + '&t=' + p; });
 }
 function copyText(u){
   function fallback(){ dialog('<h2>URLを コピー</h2><div class="note">下の 文字を 長おしして コピーしてください。</div><textarea class="topics" style="min-height:6em" readonly>' + esc(u) + '</textarea>', [{t:'とじる', cls:'main'}]); }
@@ -1454,7 +1593,8 @@ function boot(){
     var t = URLP.get('t');
     if(t){ unpackTopics(t).then(function(arr){ arr = arr.map(function(s){ return s.trim(); }).filter(Boolean); openBingo(b, arr.length ? arr : null); })
       .catch(function(){ openBingo(b, null); toast('せんせいの おだいを よめなかったので、はじめの おだいで ひらきました'); }); }
-    else openBingo(b, null);
+    else if(URL_EV) openBingo(b, null);
+    else { BG.band = b; askEvents(b, function(){ openBingo(b, null); }); }
   } else if(SGKID){
     var sb = URLP.get('s'); if(!D.bands[sb]) sb = 'mid';
     PREF.band = sb; savePref(); drawBandRow(); $('goTeacher').classList.add('hide');
